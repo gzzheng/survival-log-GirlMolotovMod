@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>GirlMolotovMod</AssemblyName>
+    <RootNamespace>GirlMolotov</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>gzzheng</Authors>
+    <Title>GirlMolotovMod</Title>
+    <Description>BepInEx plugin for Survival Log: lets the female college student craft all three Molotov cocktails.</Description>
+    <RepositoryUrl>https://github.com/gzzheng/survival-log-GirlMolotovMod</RepositoryUrl>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>CS0169;CS0414;CS0649</NoWarn>
+  </PropertyGroup>
+
+  <!--
+    BepInExDir points at the folder that contains core\BepInEx.Core.dll.
+    Resolution order: -p:BepInExDir=... > BEPINEX_DIR environment variable > C:\games\Survival Log\BepInEx
+  -->
+  <PropertyGroup>
+    <BepInExDir Condition="'$(BepInExDir)' == ''">$(BEPINEX_DIR)</BepInExDir>
+    <BepInExDir Condition="'$(BepInExDir)' == ''">C:\games\Survival Log\BepInEx</BepInExDir>
+  </PropertyGroup>
+
+  <Target Name="CheckBepInExDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(BepInExDir)\core\BepInEx.Core.dll')"
+           Text="BepInEx.Core.dll not found under '$(BepInExDir)\core'. Pass -p:BepInExDir=&quot;C:\path\to\your\BepInEx&quot; or set the BEPINEX_DIR environment variable." />
+  </Target>
+
+  <!-- BepInEx assemblies are referenced from the game install, never copied next to the output. -->
+  <ItemGroup>
+    <Reference Include="BepInEx.Core">
+      <HintPath>$(BepInExDir)\core\BepInEx.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP">
+      <HintPath>$(BepInExDir)\core\BepInEx.Unity.IL2CPP.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExDir)\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(BepInExDir)\core\Il2CppInterop.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
